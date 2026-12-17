@@ -6,7 +6,8 @@
     import BlueskySocialBox from "$lib/Components/SocialBoxes/Bluesky.svelte";
     import GitHubSocialBox from "$lib/Components/SocialBoxes/GitHub.svelte";
 
-    
+    let revealCounter = $state(0);
+
     let revealButton : HTMLElement;
     let telephoneBox : HTMLElement;
     let revealButtonAnimationControler : AnimationControler;
