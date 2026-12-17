@@ -2,11 +2,10 @@
     import Page from "$lib/Components/PageLayout/PageTemplate.svelte";
     import ProjectBox from "$lib/Components/ProjectBox/ProjectBox.svelte";
     import {getPercentOf, AnimationControler, randomNumber, chance} from "$lib/Scripts/helful.ts";
-    import {onMount} from "svelte";
+    import {onMount, tick} from "svelte";
     import BlueskySocialBox from "$lib/Components/SocialBoxes/Bluesky.svelte";
     import GitHubSocialBox from "$lib/Components/SocialBoxes/GitHub.svelte";
 
-    let revealCounter = $state(0)
     
     let revealButton : HTMLElement;
     let telephoneBox : HTMLElement;
@@ -47,7 +46,7 @@
 
         if (revealCounter == 1){telephoneBox.classList.add("telephoneBoxBorder");}
         
-        if (revealCounter >= 200){location.href = '/No'}
+        if (revealCounter >= 200){location.href = '/No';}
 
         changeClickingWordToUpperCase();
 
@@ -62,6 +61,18 @@
             revealButtonAnimationControler.animate();
         }
     }   
+
+    function reloadPage(){location.reload();}
+
+    /*
+    Sometimes the page isn't reloaded after coming back from the "No" page
+    so the reveal button is at 200 on return. This fixes that.
+    */
+    $effect(()=>{
+        if (revealCounter >= 200){
+            setTimeout(reloadPage, 1000);
+        }
+    });
 </script>
 
 <style>

@@ -4,13 +4,23 @@ TODO:
 
 FIX:
     Buttons that link to other pages <a><button> links extend the whole page (left to right)
+    Should never have button inside an a anyway. HTML spec says no, browser interprets 
+    the invalid HTML for it to work this way so it might not work on all 
+    browsers/accessibility tools.
+    https://html.spec.whatwg.org/#the-a-element
 
-    R press eateregg needs fixing - Did nothing but is fixed?
+    R press eateregg needs fixing - Did nothing but is fixed? - needs testing
 
     "Hovering" on project boxes on small screens doesn't work
 
     Tabbing to the donate link causes it to add a y-scroll bar?
     Also happens on other links with potential scroll bars
+    
+    "Image Caption" under project box images are broken
+    They extend the whole box when they shouldn't
+    
+    "Reveal" telephone button "keep CLiCKiNg" message can go off screen on smaller
+    screens
 
 ********************************************************************************
 
@@ -43,5 +53,13 @@ TO THINK ABOUT:
     Navigation button uses "tabindex=-1" on the <a> to make them not tabable (so you can only
     tab to the actual button) should this be changed so the button runs a function to go to the
     next page?
+    Yes, WHATWG says so. See above.
 
     Tabbing and holding enter is a really easy way to "reveal" the telephone number
+    
+    After finishing the telephone "minigame". The "No" page is loaded. When the user would return
+    to the contact page it doesn't always reload, so the counter remained at 200. A delayed reload was added
+    to the page once the counter is at 200 so the page has a chance to change to the "no" page and
+    would reload on return, once the contact page is loaded again. 
+    Is there a better way to return the contact page back to its original state than waiting
+    one second and reloading?
